@@ -39,6 +39,7 @@ Core premise (spec v3):
 | Path | Role | Git |
 |---|---|---|
 | `docs/Rogue_Trader_Side_Campaign_Design_Doc-v3.md` | Markdown source of the v3 design spec (authoritative text) | tracked |
+| `docs/Mechanics_Balance_and_Feasibility_Review.md` | Balance + feasibility review of companion/background mechanics (prototype-first recommendations) | tracked |
 | `src/RTFrontier/` | **Canonical C# source** (net48 SDK project) + `Info.json` + `OwlcatModificationManifest.json` | tracked |
 | `stubs/RTFrontier.GameStubs/` | Compile-only API stubs so the assembly type-checks with no game install | tracked |
 | `Directory.Build.props` | Configurable `RT_GAME_DIR`, `RT_MANAGED_DIR`, `RT_GAME_DATA_DIR`, `RT_USE_STUBS`; auto-detects real vs stub mode and game path from `Player.log` | tracked |

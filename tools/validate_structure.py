@@ -50,6 +50,7 @@ def required_files():
         "docs/licenses/NOTICES.md",
         "docs/licenses/RTModificationTemplate-Apache-2.0.txt",
         "docs/Rogue_Trader_Side_Campaign_Design_Doc-v3.md",
+        "docs/Mechanics_Balance_and_Feasibility_Review.md",
         "Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf",
         "src/RTFrontier/RTFrontier.csproj",
         "src/RTFrontier/Main.cs",
