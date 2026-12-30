@@ -31,8 +31,17 @@
     <RTGameDir Condition="'$(RTGameDir)' == '' and '$(RogueTraderInstallDir)' != ''">$(RogueTraderInstallDir)</RTGameDir>
     <RTGameDir Condition="'$(RTGameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Warhammer 40,000 Rogue Trader</RTGameDir>
 
-    <!-- Managed assemblies folder -->
+    <!-- Read-only game-path detection from Player.log (adapted from PlayableX, MIT).
+         Avoids writing a generated .props file into the working tree. -->
+    <RTPlayerLog Condition="'$(RTPlayerLog)' == ''">$(LOCALAPPDATA)Low\Owlcat Games\Warhammer 40000 Rogue Trader\Player.log</RTPlayerLog>
+    <RTDetectedGameDir Condition="'$(RTDetectedGameDir)' == '' and Exists('$(RTPlayerLog)')">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(RTPlayerLog)')), "Mono path\[0\] = '([^']+?)/WH40KRT_Data/Managed'").Groups[1].Value)</RTDetectedGameDir>
+    <RTGameDir Condition="'$(RTGameDir)' == 'C:\Program Files (x86)\Steam\steamapps\common\Warhammer 40,000 Rogue Trader' and '$(RTDetectedGameDir)' != ''">$(RTDetectedGameDir)</RTGameDir>
+
+    <!-- Managed assemblies folder. xADDBx/BuildOwlcatMod passes RogueTraderInstallDir
+         pointing straight at a folder of DLLs (an "Assemblies" directory) rather than
+         a full Steam install, so accept both layouts. -->
     <RTManagedDir Condition="'$(RTManagedDir)' == '' and '$(RT_MANAGED_DIR)' != ''">$(RT_MANAGED_DIR)</RTManagedDir>
+    <RTManagedDir Condition="'$(RTManagedDir)' == '' and (Exists('$(RTGameDir)\Kingmaker.dll') Or Exists('$(RTGameDir)\Code.dll') Or Exists('$(RTGameDir)\Assembly-CSharp.dll'))">$(RTGameDir)</RTManagedDir>
     <RTManagedDir Condition="'$(RTManagedDir)' == ''">$(RTGameDir)\WH40KRT_Data\Managed</RTManagedDir>
 
     <!-- Per-user data + built-in UMM assembly -->

@@ -27,14 +27,16 @@ Campaign structure (spec §1):
 |---|---|---|
 | `src/RTFrontier/` | **Canonical C# source** (net48 SDK project) + `Info.json` + `OwlcatModificationManifest.json` | tracked |
 | `stubs/RTFrontier.GameStubs/` | Compile-only API stubs so the assembly type-checks with no game install | tracked |
-| `Directory.Build.props` | Configurable `RT_GAME_DIR`, `RT_MANAGED_DIR`, `RT_GAME_DATA_DIR`, `RT_USE_STUBS`; auto-detects real vs stub mode | tracked |
+| `Directory.Build.props` | Configurable `RT_GAME_DIR`, `RT_MANAGED_DIR`, `RT_GAME_DATA_DIR`, `RT_USE_STUBS`; auto-detects real vs stub mode and game path from `Player.log` | tracked |
 | `RTFrontier.sln` | Solution for the code project + stubs (what CI builds) | tracked |
 | `Assets/Modifications/RTFrontier/` | Unity/Owlmod content skeleton: `.asset`, `Blueprints/RTFrontierCampaign.jbp`, `Content/`, `Localization/enGB.json`, `Scripts/RTFrontier.Scripts.asmdef` | tracked |
 | `Assets/Editor/`, `Assets/AssetBundleTool/`, `Assets/NeXt.Vdf/`, `Assets/Owlcat.SharedTypes/`, `Packages/`, `ProjectSettings/` | Unity **2021.3.3f1** project tooling imported from `OwlcatOpenSource/RTModificationTemplate` @ `f6fbbe0` (Apache-2.0; see `docs/licenses/`) | tracked |
 | `dependencies/README.md`, `fetch-dependencies.sh`, `checksums.sha256` | Dependency manifest, reproducible gather script, release hashes | tracked |
 | `dependencies/src/`, `dependencies/releases/` | Cloned dependency repos and downloaded release artifacts | **ignored** |
-| `tools/validate_structure.py` | Cross-platform structure/manifest/meta validator | tracked |
+| `tools/validate_structure.py` | Cross-platform structure/manifest/meta + packaging self-test validator | tracked |
+| `tools/package_mod.py` | Assembles a deployable Owlcat/UMM mod folder + Nexus/Vortex zip; rejects stub-built DLLs | tracked |
 | `.github/workflows/build.yml` | Zero-secret CI: validate + compile on `ubuntu-latest` / `windows-latest` | tracked |
+| `.github/workflows/release.yml` | Opt-in tag/manual real-assembly build & GitHub Release via `xADDBx/BuildOwlcatMod@v2` | tracked |
 | `Repository.json` | UMM update feed | tracked |
 
 **Single source of truth for gameplay C# is `src/RTFrontier/`.** Do not duplicate
@@ -53,17 +55,30 @@ dotnet build RTFrontier.sln -c Release
 $env:RT_GAME_DIR = "D:\Games\Steam\steamapps\common\Warhammer 40,000 Rogue Trader"
 dotnet build src/RTFrontier/RTFrontier.csproj -c Release -p:RTUseStubs=false
 
-# 3. Structure / manifest / Unity meta validation (cross-platform)
+# 3. Structure / manifest / Unity meta validation + packaging self-test
 python3 tools/validate_structure.py
+
+# 4. Package a deployable mod folder + dist/RTFrontier-<version>.zip (real-mode DLL)
+python3 tools/package_mod.py                     # uses Build/RTFrontier if present, else Assets skeleton
+python3 tools/package_mod.py --unity-build Build/RTFrontier
+python3 tools/package_mod.py --self-test         # zero-install pipeline test
 ```
 
 - `RT_USE_STUBS=true|false` or `-p:RTUseStubs=...` forces a mode; otherwise
-  `Directory.Build.props` detects real managed assemblies automatically.
-  `RT_MANAGED_DIR` and `RogueTraderInstallDir` are also accepted (the latter is
-  used by the community `xADDBx/BuildOwlcatMod` action).
+  `Directory.Build.props` detects real managed assemblies automatically,
+  including a `Player.log` lookup (read-only) and both Steam installs and
+  bare `Assemblies/` folders. `RT_MANAGED_DIR` and `RogueTraderInstallDir` are
+  also accepted (the latter is used by the community `xADDBx/BuildOwlcatMod` action).
 - **A stub-built `RTFrontier.dll` is a compile-check artifact, NOT shippable:**
   it compiles against `RTFrontier.GameStubs` rather than the game's assemblies.
-  Only a real-mode build produces a deployable DLL.
+  Only a real-mode build produces a deployable DLL; `tools/package_mod.py`
+  detects and rejects stub-built DLLs unless `--allow-stub` is passed for CI.
+- Packaging (either `tools/package_mod.py` or the `PackageOwlcatMod` MSBuild
+  target in real-mode Release builds) guarantees the loader-mandated `Bundles/`
+  folder, `OwlcatModificationSettings.json` with `BundlesLayout.m_Bundles` and
+  `BundleDependencies.m_List`, and validates `.jbp_patch` `m_Flags` strings.
+  Never bundle MicroPatches, DPWeaponAssetPack, or other external dependency
+  files into the release archive.
 - Unity side: open the repo root in **Unity 2021.3.3f1**, run
   *Modification Tools → Setup project with Steam*, then run the MicroPatches
   `MicroPatches-Editor-Installer.exe` against the template for asset work.
@@ -71,8 +86,13 @@ python3 tools/validate_structure.py
   that is newer than the 2023 GitHub template snapshot; prefer it for real
   bundle builds.
 - CI (`.github/workflows/build.yml`) is zero-secret: `ubuntu-latest` validates
-  structure; `windows-latest` validates + builds `RTFrontier.sln` against stubs
-  and additionally checks real DLLs if `vars.RT_MANAGED_DIR` is present.
+  structure and runs the packaging pipeline self-test; `windows-latest` validates
+  + builds `RTFrontier.sln` against stubs and additionally checks real DLLs if
+  `vars.RT_MANAGED_DIR` is present.
+- `.github/workflows/release.yml` is opt-in (version tags `v*` or manual
+  dispatch): validates, then imports `xADDBx/BuildOwlcatMod@v2` to build against
+  real Rogue Trader assemblies from the public GitHub package registry using the
+  built-in `GITHUB_TOKEN` (`packages: read`), and publishes the zip for tags.
 
 ## Dependency rules
 

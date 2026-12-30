@@ -62,4 +62,45 @@
              Text="RTFrontier compiled against REFERENCE STUBS (compile check only). Do NOT ship this DLL; rebuild with -p:RTUseStubs=false and real Rogue Trader assemblies to produce the release." />
   </Target>
 
+  <!--
+    Release packaging for the community xADDBx/BuildOwlcatMod CI action and local
+    distribution: stages the compiled assembly, manifests and Unity content into
+    an Owlcat/UMM mod folder and writes <OutputPath>\..\RTFrontier-<Version>.zip
+    (i.e. Out\RTFrontier-<Version>.zip when the action passes OutputPath=Out\Bin).
+    Never runs for stub compile-check builds.
+  -->
+  <Target Name="PackageOwlcatMod" AfterTargets="Build"
+          Condition="'$(RTUseStubs)' != 'true' and '$(Configuration)' == 'Release' and '$(RTFrontierPackage)' != 'false'">
+    <PropertyGroup>
+      <RTStageDir>$(IntermediateOutputPath)owlcat-package</RTStageDir>
+      <RTModDir>$(RTStageDir)\$(AssemblyName)</RTModDir>
+      <RTZipDir>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\$(OutputPath)\..'))</RTZipDir>
+      <RTZipFile>$(RTZipDir)\$(AssemblyName)-$(Version).zip</RTZipFile>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(RTStageDir)" />
+    <MakeDir Directories="$(RTModDir)" />
+
+    <ItemGroup>
+      <RTContentFile Include="$(RTRepoRoot)Assets\Modifications\$(AssemblyName)\**\*"
+                     Exclude="$(RTRepoRoot)Assets\Modifications\$(AssemblyName)\**\*.meta;$(RTRepoRoot)Assets\Modifications\$(AssemblyName)\**\.gitkeep" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RTContentFile)"
+          DestinationFiles="@(RTContentFile->'$(RTModDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll;$(TargetDir)Info.json;$(TargetDir)OwlcatModificationManifest.json"
+          DestinationFolder="$(RTModDir)" />
+
+    <!-- The Owlcat loader requires Bundles/ to exist and these two JSON sections
+         to be present; otherwise it throws before loading any blueprint. -->
+    <MakeDir Directories="$(RTModDir)\Bundles" />
+    <WriteLinesToFile File="$(RTModDir)\Bundles\.keep" Overwrite="true"
+                      Lines="Keeps Bundles/ present so the Owlcat loader does not throw before loading blueprints." />
+    <WriteLinesToFile File="$(RTModDir)\OwlcatModificationSettings.json" Overwrite="true"
+                      Lines="{ &quot;BundlesLayout&quot;: { &quot;m_Guids&quot;: [], &quot;m_Bundles&quot;: [] }, &quot;BundleDependencies&quot;: { &quot;m_List&quot;: [] } }" />
+
+    <MakeDir Directories="$(RTZipDir)" />
+    <ZipDirectory SourceDirectory="$(RTStageDir)" DestinationFile="$(RTZipFile)" Overwrite="true" />
+    <Message Importance="high" Text="Packaged Owlcat/UMM mod: $(RTZipFile)" />
+  </Target>
+
 </Project>

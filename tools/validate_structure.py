@@ -44,6 +44,8 @@ def required_files():
         "Repository.json",
         "AGENTS.md",
         ".github/workflows/build.yml",
+        ".github/workflows/release.yml",
+        "tools/package_mod.py",
         "dependencies/README.md",
         "docs/licenses/NOTICES.md",
         "docs/licenses/RTModificationTemplate-Apache-2.0.txt",
@@ -141,8 +143,19 @@ def validate_xml_and_code():
           "src csproj must reference Microsoft.NETFramework.ReferenceAssemblies for stub builds")
 
     props = read("Directory.Build.props")
-    for token in ("RT_GAME_DIR", "RT_MANAGED_DIR", "RT_USE_STUBS", "RTUseStubs"):
+    for token in ("RT_GAME_DIR", "RT_MANAGED_DIR", "RT_USE_STUBS", "RTUseStubs",
+                  "RogueTraderInstallDir", "RTPlayerLog"):
         check(token in props, f"Directory.Build.props must support {token}")
+
+    csproj = read("src/RTFrontier/RTFrontier.csproj")
+    check("PackageOwlcatMod" in csproj,
+          "src csproj must include the real-mode Owlcat/UMM packaging target")
+
+    release_wf = read(".github/workflows/release.yml")
+    check("xADDBx/BuildOwlcatMod@v2" in release_wf,
+          "release workflow must use the community BuildOwlcatMod pipeline")
+    check("GAME_NAME: RogueTrader" in release_wf and "packages: read" in release_wf,
+          "release workflow must target RogueTrader with packages: read")
 
     main = read("src/RTFrontier/Main.cs")
     check("[OwlcatModificationEnterPoint]" in main, "Main.cs must provide the Owlcat entry attribute")
@@ -177,11 +190,22 @@ def validate_unity_metas():
           "RTFrontier.asset m_Script GUID must resolve to Assets/Editor/Modification.cs.meta")
 
 
+def validate_packaging():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import package_mod
+        package_mod.self_test()
+        check(True, "packaging pipeline self-test")
+    except Exception as exc:
+        failures.append(f"packaging pipeline self-test failed: {exc}")
+
+
 def main():
     required_files()
     validate_json_and_manifests()
     validate_xml_and_code()
     validate_unity_metas()
+    validate_packaging()
 
     print(f"RTFrontier structure validation: {passes} checks passed, {len(failures)} failed")
     for f in failures:

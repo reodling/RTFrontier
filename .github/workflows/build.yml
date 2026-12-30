@@ -26,6 +26,9 @@ jobs:
       - name: Validate layout, manifests and Unity metas
         run: python3 tools/validate_structure.py
 
+      - name: Test packaging pipeline (no game install)
+        run: python3 tools/package_mod.py --self-test
+
   build:
     name: Compile C# assembly (windows-latest)
     runs-on: windows-latest
@@ -38,7 +41,7 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Validate structure
+      - name: Validate structure and packaging pipeline
         run: python tools/validate_structure.py
 
       - name: Show resolved reference mode

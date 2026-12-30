@@ -146,6 +146,11 @@ crashlytics-build.properties
 [Bb]in/
 [Oo]bj/
 [Dd]ist/
+/[Bb]uild/
+/[Oo]ut/
+GamePath.props
+__pycache__/
+*.pyc
 *.nupkg
 
 # Re-include our hand-written SDK projects and solution. The stock Unity rules
