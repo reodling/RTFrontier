@@ -1,0 +1,74 @@
+name: Build & Validate
+
+# Zero-secret CI: validates the scaffold and compiles the C# assembly on
+# windows-latest using the in-repo compile-only stubs (no game install or paid
+# services required). If real Rogue Trader managed DLLs are available on the
+# runner (vars.RT_MANAGED_DIR), the real-assembly build is verified as well.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate layout, manifests and Unity metas
+        run: python3 tools/validate_structure.py
+
+  build:
+    name: Compile C# assembly (windows-latest)
+    runs-on: windows-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Validate structure
+        run: python tools/validate_structure.py
+
+      - name: Show resolved reference mode
+        shell: pwsh
+        run: |
+          dotnet msbuild src/RTFrontier/RTFrontier.csproj `
+            -getProperty:RTUseStubs `
+            -getProperty:RTRealAssembliesPresent `
+            -getProperty:TargetFramework
+
+      - name: Build against reference stubs (no game install needed)
+        run: dotnet build RTFrontier.sln -c Release -v minimal
+
+      - name: Build against real Rogue Trader assemblies (when provided)
+        if: ${{ vars.RT_MANAGED_DIR != '' }}
+        shell: pwsh
+        run: |
+          $managed = "${{ vars.RT_MANAGED_DIR }}"
+          if ((Test-Path $managed) -and (Get-ChildItem -Path $managed -Filter '*.dll' | Measure-Object).Count -gt 0) {
+            dotnet build src/RTFrontier/RTFrontier.csproj -c Release -v minimal `
+              -p:RTUseStubs=false -p:RTManagedDir="$managed"
+          } else {
+            Write-Host "RT_MANAGED_DIR has no assemblies on this runner; stub build is the verified artifact."
+          }
+
+      - name: Upload compile-check artifact (stub build - NOT shippable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: RTFrontier-stub-compile-check
+          path: |
+            src/RTFrontier/bin/Release/RTFrontier.dll
+            src/RTFrontier/bin/Release/Info.json
+            src/RTFrontier/bin/Release/OwlcatModificationManifest.json

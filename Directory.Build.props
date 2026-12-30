@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RTFrontier shared build configuration.
+
+  The code-first mod assembly (src/RTFrontier) can be compiled in two modes:
+
+    * Stubs mode (default on a machine without the game): references the
+      compile-only API surface in stubs/RTFrontier.GameStubs. This proves the
+      C# compiles with no Rogue Trader install, but the resulting DLL is a
+      compile-check artifact and MUST NOT be shipped.
+
+    * Real mode: references the actual Rogue Trader managed assemblies.
+      Produces the shippable RTFrontier.dll.
+
+  Configure with environment variables or by editing the defaults below:
+    RT_GAME_DIR       Rogue Trader install root (contains WH40KRT_Data/Managed)
+    RT_MANAGED_DIR    Direct path to WH40KRT_Data/Managed (overrides game dir)
+    RT_GAME_DATA_DIR  Per-user data dir (contains UnityModManager/UnityModManager.dll)
+    RT_USE_STUBS      "true"/"false" to force stubs or real assemblies
+
+  The property names RogueTraderInstallDir / RogueTraderData are also honoured
+  because the community xADDBx/BuildOwlcatMod CI action passes those.
+-->
+<Project>
+
+  <PropertyGroup Label="Paths">
+    <RTRepoRoot>$(MSBuildThisFileDirectory)</RTRepoRoot>
+
+    <!-- Game install root -->
+    <RTGameDir Condition="'$(RTGameDir)' == '' and '$(RT_GAME_DIR)' != ''">$(RT_GAME_DIR)</RTGameDir>
+    <RTGameDir Condition="'$(RTGameDir)' == '' and '$(RogueTraderInstallDir)' != ''">$(RogueTraderInstallDir)</RTGameDir>
+    <RTGameDir Condition="'$(RTGameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Warhammer 40,000 Rogue Trader</RTGameDir>
+
+    <!-- Managed assemblies folder -->
+    <RTManagedDir Condition="'$(RTManagedDir)' == '' and '$(RT_MANAGED_DIR)' != ''">$(RT_MANAGED_DIR)</RTManagedDir>
+    <RTManagedDir Condition="'$(RTManagedDir)' == ''">$(RTGameDir)\WH40KRT_Data\Managed</RTManagedDir>
+
+    <!-- Per-user data + built-in UMM assembly -->
+    <RTGameDataDir Condition="'$(RTGameDataDir)' == '' and '$(RT_GAME_DATA_DIR)' != ''">$(RT_GAME_DATA_DIR)</RTGameDataDir>
+    <RTGameDataDir Condition="'$(RTGameDataDir)' == '' and '$(RogueTraderData)' != ''">$(RogueTraderData)</RTGameDataDir>
+    <RTGameDataDir Condition="'$(RTGameDataDir)' == ''">$(USERPROFILE)\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader</RTGameDataDir>
+    <RTUmmDir Condition="'$(RTUmmDir)' == ''">$(RTGameDataDir)\UnityModManager</RTUmmDir>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Mode detection">
+    <!-- Any one of these identifies a real managed folder across game versions. -->
+    <RTRealAssembliesPresent
+      Condition="Exists('$(RTManagedDir)\Kingmaker.dll') Or Exists('$(RTManagedDir)\Code.dll') Or Exists('$(RTManagedDir)\Assembly-CSharp.dll') Or Exists('$(RTManagedDir)\Owlcat.Runtime.Core.dll')">true</RTRealAssembliesPresent>
+    <RTRealAssembliesPresent Condition="'$(RTRealAssembliesPresent)' == ''">false</RTRealAssembliesPresent>
+
+    <!-- Explicit override wins. -->
+    <RTUseStubs Condition="'$(RTUseStubs)' == '' and '$(RT_USE_STUBS)' != ''">$(RT_USE_STUBS)</RTUseStubs>
+    <RTUseStubs Condition="'$(RTUseStubs)' == '' and '$(RT_FORCE_STUBS)' == 'true'">true</RTUseStubs>
+    <RTUseStubs Condition="'$(RTUseStubs)' == '' and '$(RT_FORCE_REAL)' == 'true'">false</RTUseStubs>
+    <!-- Otherwise auto-detect: real assemblies if present, stubs if not. -->
+    <RTUseStubs Condition="'$(RTUseStubs)' == '' and '$(RTRealAssembliesPresent)' == 'true'">false</RTUseStubs>
+    <RTUseStubs Condition="'$(RTUseStubs)' == ''">true</RTUseStubs>
+  </PropertyGroup>
+
+</Project>

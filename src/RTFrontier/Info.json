@@ -1,0 +1,14 @@
+{
+  "Id": "RTFrontier",
+  "DisplayName": "RTFrontier - Frontier Side Campaign",
+  "Author": "reodling",
+  "Version": "0.1.0",
+  "ManagerVersion": "0.25.0",
+  "AssemblyName": "RTFrontier.dll",
+  "EntryMethod": "RTFrontier.Main.Load",
+  "HomePage": "https://github.com/reodling/RTFrontier",
+  "Repository": "https://raw.githubusercontent.com/reodling/RTFrontier/main/Repository.json",
+  "Requirements": [
+    "MicroPatches"
+  ]
+}

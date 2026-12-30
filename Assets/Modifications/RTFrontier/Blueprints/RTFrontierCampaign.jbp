@@ -1,0 +1,14 @@
+{
+  "AssetId": "d3c6c84de10942789eda3bf010a737c5",
+  "Data": {
+    "$type": "c2a033e22d0c431fa1c6ee6ded847c56, BlueprintCampaign",
+    "name": "RTFrontierCampaign",
+    "Title": { "m_Key": "RTF_Campaign_Title" },
+    "Description": { "m_Key": "RTF_Campaign_Description" },
+    "HideInUI": false,
+    "HideInRelease": false,
+    "IsMainGameContent": false,
+    "ToBeContinued": true,
+    "ComingSoon": false
+  }
+}

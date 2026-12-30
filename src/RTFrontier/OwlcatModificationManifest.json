@@ -1,0 +1,21 @@
+{
+  "UniqueName": "RTFrontier",
+  "Version": "0.1.0",
+  "DisplayName": "RTFrontier - Frontier Side Campaign",
+  "Description": "Standalone Act-length side campaign for Warhammer 40,000: Rogue Trader (scaffold).",
+  "Author": "reodling",
+  "ImageName": "",
+  "WorkshopId": "",
+  "Repository": "https://raw.githubusercontent.com/reodling/RTFrontier/main/Repository.json",
+  "HomePage": "https://github.com/reodling/RTFrontier",
+  "Dependencies": [
+    {
+      "Name": "MicroPatches",
+      "Version": "1.21.1"
+    },
+    {
+      "Name": "DPWeaponAssetPack",
+      "Version": "1.1.0"
+    }
+  ]
+}

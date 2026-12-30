@@ -1,0 +1,12 @@
+{
+  "strings": [
+    {
+      "Key": "RTF_Campaign_Title",
+      "Value": "RTFrontier"
+    },
+    {
+      "Key": "RTF_Campaign_Description",
+      "Value": "An Act-length standalone side campaign on the Koronus frontier."
+    }
+  ]
+}

@@ -141,3 +141,16 @@ crashlytics-build.properties
 # Only dependencies/README.md, fetch-dependencies.sh and checksums.sha256 are tracked.
 /dependencies/src/
 /dependencies/releases/
+
+# .NET SDK / MSBuild output for the code-first mod project (src/) and stubs (stubs/)
+[Bb]in/
+[Oo]bj/
+[Dd]ist/
+*.nupkg
+
+# Re-include our hand-written SDK projects and solution. The stock Unity rules
+# above ignore *.csproj/*.sln because Unity regenerates its own at the root;
+# these are source-of-truth build files for the code-first RTFrontier assembly.
+!src/**/*.csproj
+!stubs/**/*.csproj
+!/RTFrontier.sln

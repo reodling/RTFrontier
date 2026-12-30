@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Compile-only reference surface for the Rogue Trader mod API.
+
+    This assembly is NOT a runtime dependency and is never shipped. It exists so
+    RTFrontier.dll can be type-checked on a machine (or CI runner) that does not
+    have the game installed. The type/member shapes here mirror the decompiled
+    game reference (xADDBx/RogueTraderDecompiled, master) and the official
+    RTModificationTemplate. When real assemblies are available the main project
+    references those instead and this project is not used.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>RTFrontier.GameStubs</AssemblyName>
+    <RootNamespace>RTFrontier.GameStubs</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IsPackable>false</IsPackable>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lets net48 projects build on Linux/macOS without the .NET Framework dev pack. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
