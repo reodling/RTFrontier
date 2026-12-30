@@ -49,6 +49,8 @@ def required_files():
         "dependencies/README.md",
         "docs/licenses/NOTICES.md",
         "docs/licenses/RTModificationTemplate-Apache-2.0.txt",
+        "docs/Rogue_Trader_Side_Campaign_Design_Doc-v3.md",
+        "Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf",
         "src/RTFrontier/RTFrontier.csproj",
         "src/RTFrontier/Main.cs",
         "src/RTFrontier/Info.json",
@@ -58,6 +60,8 @@ def required_files():
         "src/RTFrontier/Campaign/RTFrontierCampaignIds.cs",
         "src/RTFrontier/Campaign/RTFrontierCampaign.cs",
         "src/RTFrontier/Campaign/RTFrontierCampaignBootstrap.cs",
+        "src/RTFrontier/Campaign/RTFrontierBackgrounds.cs",
+        "src/RTFrontier/Campaign/RTFrontierCompanions.cs",
         "stubs/RTFrontier.GameStubs/RTFrontier.GameStubs.csproj",
         "stubs/RTFrontier.GameStubs/GameStubs.cs",
         "Assets/Editor/Modification.cs.meta",
@@ -114,6 +118,32 @@ def validate_json_and_manifests():
     check(asmdef.get("name") == "RTFrontier.Scripts", "asmdef name mismatch")
     check(isinstance(loc.get("strings"), list) and len(loc["strings"]) >= 2,
           "enGB.json must define localization strings")
+    loc_strings = loc.get("strings") or []
+    loc_values = {item.get("Key"): item.get("Value", "") for item in loc_strings if isinstance(item, dict)}
+    required_loc_keys = [
+        "RTF_Campaign_Description",
+        "RTF_Campaign_PlayerRole",
+        "RTF_Campaign_Setting",
+        "RTF_Background_VoidMaster_Name",
+        "RTF_Background_Seneschal_Name",
+        "RTF_Background_ArchMilitant_Name",
+        "RTF_Background_AstropathTranscendent_Name",
+        "RTF_Background_Navigator_Name",
+        "RTF_Background_Explorator_Name",
+        "RTF_Background_Missionary_Name",
+        "RTF_Background_MinorScion_Name",
+        "RTF_Companion_Fireblade_Name",
+        "RTF_Companion_Kommando_Name",
+        "RTF_Companion_SquatProspector_Name",
+        "RTF_Companion_TransubstantialInitiate_Name",
+        "RTF_Companion_VoxOperator_Name",
+        "RTF_Companion_NavyBreacher_Name",
+    ]
+    for key in required_loc_keys:
+        check(key in loc_values, f"enGB.json missing localization key: {key}")
+    campaign_desc = loc_values.get("RTF_Campaign_Description", "")
+    check("agent of a Rogue Trader dynasty" in campaign_desc and "frontier world" in campaign_desc,
+          "campaign description must state the player is an agent of a Rogue Trader dynasty on a frontier world")
 
     ids = read("src/RTFrontier/Campaign/RTFrontierCampaignIds.cs")
     asset_guid = re.search(r'CampaignAssetId\s*=\s*"([0-9a-f]{32})"', ids)
@@ -160,6 +190,24 @@ def validate_xml_and_code():
     main = read("src/RTFrontier/Main.cs")
     check("[OwlcatModificationEnterPoint]" in main, "Main.cs must provide the Owlcat entry attribute")
     check("public static bool Load(UnityModManager.ModEntry" in main, "Main.cs must provide UMM Load entry")
+
+    backgrounds = read("src/RTFrontier/Campaign/RTFrontierBackgrounds.cs")
+    for name in (
+        "Void-Master", "Seneschal", "Arch-Militant", "Astropath Transcendent",
+        "Navigator", "Explorator", "Missionary", "Minor Scion",
+    ):
+        check(name in backgrounds, f"RTFrontierBackgrounds.cs missing background: {name}")
+
+    companions = read("src/RTFrontier/Campaign/RTFrontierCompanions.cs")
+    check(companions.count("RTFrontierCompanionStatus.Locked,") == 2,
+          "RTFrontierCompanions.cs must lock exactly Fireblade and Kommando")
+    check(companions.count("RTFrontierCompanionStatus.Provisional,") == 4,
+          "RTFrontierCompanions.cs must mark the other four companions provisional")
+    for name in (
+        "T'au Fireblade", "Ork Kommando", "Ironhead Squat Prospector",
+        "Transubstantial Initiate", "Ex-Militarum Vox-Operator", "Imperial Navy Breacher",
+    ):
+        check(name in companions, f"RTFrontierCompanions.cs missing companion: {name}")
 
 
 def validate_unity_metas():

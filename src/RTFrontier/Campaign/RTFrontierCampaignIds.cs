@@ -4,6 +4,8 @@ namespace RTFrontier.Campaign
     /// Stable identifiers for the standalone Frontier side campaign.
     /// Keep CampaignAssetId in sync with the .jbp blueprint under
     /// Assets/Modifications/RTFrontier/Blueprints/.
+    /// The player is an agent of a Rogue Trader dynasty, not a dynasty heir,
+    /// and the campaign's main setting is a frontier world.
     /// </summary>
     public static class RTFrontierCampaignIds
     {
@@ -15,7 +17,9 @@ namespace RTFrontier.Campaign
         // Kingmaker.Blueprints.Root.BlueprintCampaign TypeId (decompiled game reference)
         public const string CampaignTypeId = "c2a033e22d0c431fa1c6ee6ded847c56";
 
-        public const string StartAreaPreset = "RTF_Prologue_Deck01";
-        public const string HubArea = "RTF_Hub_FrontierStation";
+        // Main setting: single frontier world serving as hub and deployment area.
+        public const string MainSetting = "RTF_FrontierWorld";
+        public const string StartAreaPreset = "RTF_FrontierWorld_Prologue";
+        public const string HubArea = "RTF_FrontierWorld_Hub";
     }
 }

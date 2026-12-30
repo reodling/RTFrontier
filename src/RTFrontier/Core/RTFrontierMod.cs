@@ -8,6 +8,7 @@ namespace RTFrontier.Core
         {
             RTFrontierLog.Info(
                 "Campaign blueprint AssetId=" + RTFrontierCampaignIds.CampaignAssetId +
+                ", main setting=" + RTFrontierCampaignIds.MainSetting +
                 ", start area=" + RTFrontierCampaignIds.StartAreaPreset);
             RTFrontierCampaignBootstrap.OnLoad();
         }

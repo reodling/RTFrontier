@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # fetch-dependencies.sh — gather the RTFrontier dependencies listed in
-# Rogue_Trader_Side_Campaign_Design_Doc-v2.pdf §4 (pages 7-8).
+# Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf §4.
 #
 # What it does:
 #   1. Shallow-clones the open-source GitHub repos into src/ (pinned to the

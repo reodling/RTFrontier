@@ -2,12 +2,12 @@
 
 Dependency gather for the RTFrontier side-campaign mod.
 
-- **Source spec:** [`../Rogue_Trader_Side_Campaign_Design_Doc-v2.pdf`](../Rogue_Trader_Side_Campaign_Design_Doc-v2.pdf), **§4 "Existing Mods, Asset Packs & Dependency Pipeline"** (PDF pages 7–8), plus the reuse terms in §4.C.
+- **Source spec:** [`../Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf`](../Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf), **§4 "Existing Mods, Asset Packs & Dependency Pipeline"** (v3 PDF section 4), plus the reuse terms in §4.C.
 - **Gathered on:** 2026-12-30.
 - **What is here:** shallow clones of every open-source GitHub dependency named in the doc, plus the published release packages that are directly downloadable, with checksums.
 - **What is *not* here:** the two Nexus-only resource/framework packs (login + Cloudflare prevent anonymous download) and the commercial game itself. See [Manual Nexus downloads](#manual-nexus-downloads-required).
 
-> **Doc correction — MicroPatches Nexus ID.** The design doc lists *"MicroPatches (Nexus #1)"*. The live Nexus page for MicroPatches by microsoftenator is **<https://www.nexusmods.com/warhammer40kroguetrader/mods/203>** (the other IDs in the doc — 428/884/933/135/104 — all check out). Treat `#1` as a typo; the canonical source is the GitHub repo below.
+> **Doc correction — MicroPatches Nexus ID.** The v2 design doc listed *"MicroPatches (Nexus #1)"*; the v3 doc carries the correction. The live Nexus page for MicroPatches by microsoftenator is **<https://www.nexusmods.com/warhammer40kroguetrader/mods/203>** (the other IDs in the doc — 428/884/933/135/104 — all check out). Treat `#1` as a typo; the canonical source is the GitHub repo below.
 
 ---
 
@@ -74,7 +74,7 @@ Only `README.md`, `fetch-dependencies.sh`, and `checksums.sha256` are committed.
 |---|---|---|---|---|---|
 | **RTModificationTemplate** | OwlcatOpenSource | **Apache-2.0** | Official Unity editor template, blueprint builders, asset-bundle compiler; basis for custom `BlueprintCampaign` entries and scenes. | [`OwlcatOpenSource/RTModificationTemplate`](https://github.com/OwlcatOpenSource/RTModificationTemplate) | ✅ `src/RTModificationTemplate` @ `f6fbbe0` (pins **Unity 2021.3.3f1**) |
 | **Playable X** | ADDB (xADDBx) | **MIT** | Unlocking non-standard Origins at character creation, bypassing Darkest Hour restrictions, auto-attaching backpack/rig meshes. | [`xADDBx/PlayableX`](https://github.com/xADDBx/PlayableX) · Nexus (PlayableX) | ✅ `src/PlayableX` @ `91dd5f9` · ✅ release `v1.2.2` |
-| **ToyBox-RogueTrader** | ADDB (xADDBx) | **MIT** | Blueprint patching, party-roster injection, and skeleton/bone scaling used to resize human/Astartes rigs into the Ironhead Squat and Ork Kommando. | [`xADDBx/ToyBox-RogueTrader`](https://github.com/xADDBx/ToyBox-RogueTrader) | ✅ `src/ToyBox-RogueTrader` @ `f0beb42` · ✅ release `v2.0.38` |
+| **ToyBox-RogueTrader** | ADDB (xADDBx) | **MIT** | Blueprint patching, party-roster injection, and skeleton/bone scaling used to resize human/Astartes rigs into the locked Ork Kommando (and the Ironhead Squat if that provisional candidate is retained). | [`xADDBx/ToyBox-RogueTrader`](https://github.com/xADDBx/ToyBox-RogueTrader) | ✅ `src/ToyBox-RogueTrader` @ `f0beb42` · ✅ release `v2.0.38` |
 | **RT_Formation_Fixer** | DarthParametric | Doc labels it *"Open-Source GitHub"*; ⚠️ repo has **no LICENSE file** | Harmony patches expanding party/pet formations when Drones and Gheistskulls push active unit counts past vanilla limits (up to 24 entities). | [`DarthParametric/RT_Formation_Fixer`](https://github.com/DarthParametric/RT_Formation_Fixer) | ✅ `src/RT_Formation_Fixer` @ `76512b4` |
 | **Equipment Transmog for RT** | ADDB (xADDBx) | Nexus **#135**; GitHub code **MIT**; Nexus: *explicitly allowed with credit* | Visual-override logic to reskin vanilla rifles into T'au Pulse Carbines / Ork Shootas and Servo-Skulls into T'au Drones / Gheistskulls without changing stats. | GitHub [`xADDBx/RTTransmog`](https://github.com/xADDBx/RTTransmog) · Nexus **#135** | ✅ `src/RTTransmog` @ `8670e2a` · ✅ release `v0.8.5` |
 | **ReDress** | ADDB (xADDBx) | Nexus **#104**; GitHub code **MIT**; Nexus: *explicitly allowed with credit; ask before forks* | Outfit-part mixing, color tinting, and NPC mesh assembly for kitbashing companion armor/uniforms from vanilla parts. | GitHub [`xADDBx/ReDress-WH40K-Rogue-Trader`](https://github.com/xADDBx/ReDress-WH40K-Rogue-Trader) · Nexus **#104** | ✅ `src/ReDress-WH40K-Rogue-Trader` @ `eba05be` · ✅ release `v1.4.8` |
@@ -86,7 +86,7 @@ Only `README.md`, `fetch-dependencies.sh`, and `checksums.sha256` are committed.
 ## C. Xenos & specialist weapon sourcing (doc §4.C)
 
 - **T'au Pulse weapons:** reference DarthParametric's Weapon Asset Pack **externally** for Pulse Rifle models/icons, **or** source original **CC-BY** 3D models (the approach used by OdinThePine's *Armoury of the Expanse*, which itself lacks a blanket reuse license) and import through `RTModificationTemplate`.
-- **Ork & Squat armaments:** no existing pack covers Ork Shootas/Choppas or Necromunda Squat mining gear. Build custom `BlueprintItemWeapon` entries reusing vanilla heavy stubbers, shotguns, melta-cutters, power picks, and chain/power axes with new stats/descriptions, plus Equipment Transmog visual swaps.
+- **Ork & Squat armaments:** no existing pack covers Ork Shootas/Choppas or Necromunda Squat mining gear. Build custom `BlueprintItemWeapon` entries reusing vanilla heavy stubbers, shotguns, melta-cutters, power picks, and chain/power axes with new stats/descriptions, plus Equipment Transmog visual swaps. Squat gear is only needed if that provisional companion is retained.
 - **Restricted reference-only mods — do NOT reuse their files** (no open file-reuse permission on Nexus); use their public documentation for mechanical reference only unless the author grants permission:
   - *Armoury of the Expanse* — Nexus **#400**
   - *Weapon Expert Plus* — Nexus **#355**

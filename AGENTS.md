@@ -7,24 +7,38 @@ Rogue Trader*, inspired by *Siege of Dragonspear*. It uses Owlcat's native
 `BlueprintCampaign` selector on the New Game screen so all etudes, quest flags,
 and party rosters stay isolated from vanilla Acts 1–5.
 
-Authoritative spec: [`Rogue_Trader_Side_Campaign_Design_Doc-v2.pdf`](Rogue_Trader_Side_Campaign_Design_Doc-v2.pdf)
-(section 4 is the dependency pipeline; sections 2–3 are the companion roster).
+Authoritative spec: [`Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf`](Rogue_Trader_Side_Campaign_Design_Doc-v3.pdf)
+(markdown source: [`docs/Rogue_Trader_Side_Campaign_Design_Doc-v3.md`](docs/Rogue_Trader_Side_Campaign_Design_Doc-v3.md)).
+Section 1 is campaign scope, section 2 is the background list, section 3 is the
+companion roster (2 locked + provisional candidates), and section 4 is the
+dependency pipeline.
 
-Campaign structure (spec §1):
-- Linear Prologue → persistent Central Hub (frontier station / rogue vessel) →
-  3–4 planetary deployments (1–2 maps each) → multi-stage finale.
-- Streamlined travel: Astrogator/Vox mission map on the hub bridge transitions
-  directly between `BlueprintAreaEnterPoint` scenes (no 3D sector map or colony
-  management).
-- Asset kitbashing: repurpose Janus, Vheabos VI, Kiava Gamma, Footfall, and
+Core premise (spec v3):
+- **Player role:** the player is an **agent of a Rogue Trader dynasty**, not a
+  dynasty member, heir, or warrant holder. The dynasty's Rogue Trader is an NPC
+  patron.
+- **Main setting:** a single **frontier world** on the Koronus fringe. Its
+  frontier settlement is the persistent Central Hub and deployments are local
+  regions/sites on or directly around that world.
+- **Backgrounds:** tabletop Rogue Trader options — Void-Master, Seneschal,
+  Arch-Militant, Astropath Transcendent, Navigator, Explorator, Missionary —
+  plus the custom **Minor Scion** (a minor cousin or by-blow of the dynasty).
+  The tabletop *Rogue Trader* career belongs to the NPC patron, not the player.
+- **Campaign structure (spec §1):** linear Prologue → persistent Central Hub
+  on the frontier world → 3–4 frontier-world deployments (1–2 maps each) →
+  multi-stage finale. Streamlined travel uses a local frontier mission map/vox
+  board that transitions directly between `BlueprintAreaEnterPoint` scenes (no
+  3D sector map or colony management).
+- **Asset kitbashing:** repurpose Janus, Vheabos VI, Kiava Gamma, Footfall, and
   Voidship decks with altered lighting/skyboxes/fog/xenos props; scale
-  human/Astartes rigs with swapped helmets/armor for the Ork Kommando and
-  Ironhead Squat.
+  human/Astartes rigs with swapped helmets/armor for the Ork Kommando (and an
+  Ironhead Squat only if that provisional companion is retained).
 
 ## Repo layout
 
 | Path | Role | Git |
 |---|---|---|
+| `docs/Rogue_Trader_Side_Campaign_Design_Doc-v3.md` | Markdown source of the v3 design spec (authoritative text) | tracked |
 | `src/RTFrontier/` | **Canonical C# source** (net48 SDK project) + `Info.json` + `OwlcatModificationManifest.json` | tracked |
 | `stubs/RTFrontier.GameStubs/` | Compile-only API stubs so the assembly type-checks with no game install | tracked |
 | `Directory.Build.props` | Configurable `RT_GAME_DIR`, `RT_MANAGED_DIR`, `RT_GAME_DATA_DIR`, `RT_USE_STUBS`; auto-detects real vs stub mode and game path from `Player.log` | tracked |
@@ -132,68 +146,101 @@ Full details, pinned commits, checksums, and install paths:
 - Do **not** commit `dependencies/src/` or `dependencies/releases/`; the
   `.gitignore` excludes them deliberately.
 
-## Six-companion roster (design doc §§2–3)
+## Player backgrounds (design doc §2)
 
-Every companion locks a Tier-1 CRPG archetype and inverts its conventional role
-via a custom Origin, Background, and utility gear slot — zero mechanical or
-narrative duplication from vanilla RT / Dark Heresy.
+The player is an agent of the Rogue Trader dynasty, not a dynasty member or
+warrant holder. Code-side definitions live in
+`src/RTFrontier/Campaign/RTFrontierBackgrounds.cs` with localization keys in
+`Assets/Modifications/RTFrontier/Localization/enGB.json`:
 
-| Companion | Tabletop source | Base class | Inverted role | Utility gear slot |
+| Background | Tabletop source | Focus |
+|---|---|---|
+| **Void-Master** | Rogue Trader Core (Void-Master) | Shipboard command, void combat, boarding actions, fleet liaison |
+| **Seneschal** | Rogue Trader Core (Seneschal) | Steward, spymaster, quartermaster, trader |
+| **Arch-Militant** | Rogue Trader Core (Arch-Militant) | Master-at-arms, bodyguard, personal combat |
+| **Astropath Transcendent** | Rogue Trader Core (Astropath Transcendent) | Soul-bound telepath, astropathy, warp communications |
+| **Navigator** | Rogue Trader Core (Navigator) | Warp navigation, Third Eye, Navigator powers |
+| **Explorator** | Rogue Trader Core (Explorator) | Mechanicus tech-priest, Tech-Use, augmetics, salvage |
+| **Missionary** | Rogue Trader Core (Missionary) | Ecclesiarchy oratory, faith, warp lore |
+| **Minor Scion** | RTFrontier custom | A minor cousin or by-blow of the dynasty; not the heir or warrant holder, but carries the family name, stipend, social access, and obligations |
+
+The tabletop *Rogue Trader* career is the NPC patron, not a player background.
+
+## Companion roster: 2 locked + provisional candidates (design doc §3)
+
+Only two companions are locked in scope:
+
+| Locked companion | Tabletop source | Base class | Inverted role | Utility gear slot |
 |---|---|---|---|---|
 | **T'au Fireblade** (Dakon-style Traditionalist) | Rogue Trader (Fire Warrior) | Warrior → Arch-Militant | Mobile mid-range skirmisher (Killing Blow dash + Overwatch) | Drone Controller: Gun, Marker, Shield, Command-Link, Guardian, Pulse Accelerator, Grav-Inhibitor |
 | **Ork Kommando** (Betrayed Freebooter Outcast) | Rogue Trader (Freebooter) | Soldier → Bounty Hunter / Master Tactician | Close-quarters ambush flanker (Kunnin' / Brutal + Rokkit Pack) | Grot / Stikkbomb Rig: Smokebomb, Tankbusta, Grot Oiler |
-| **Ironhead Squat Prospector** (Necromunda Abhuman) | Necromunda (Prospector) | Operative → Vanguard / Bounty Hunter | Heavily armored frontline cover-breaker & armor-stripper | Exo-Suit Mining Rig: Grav-Harvester, Thermal Cutter, Servo-Driller |
-| **Transubstantial Initiate** (Blind Soul-Bound Astropath) | Into the Storm (Astropath) | Blade Dancer → Assassin / Overseer | Blind warp-precognitive Force Sword duelist (Warp-Sight) | Soul-Bound Psy-Focus: Predictive Cadence, Neural Static, Astral Anchor |
-| **Ex-Militarum Vox-Op / Master of Ordnance** | Only War (Vox / Ordnance) | Officer → Master Tactician / Grand Strategist | Twitchy backline comms relay & off-map artillery spotter | Heavy Vox-Caster Frequencies: Ordnance Uplink, Auspex Sweep, Med-Evac Beacon |
-| **Imperial Navy Breacher** (Void-Boarding Armsman) | Kill Team / RT (Armsman) | Zealot → Vanguard | Stoic defensive shield-wall anchor & shock-maul controller | Void-Breach Pack: C.A.T./Gheistskull Unit, Melta-Cutter Rig, Grav-Anchor |
+
+Provisional candidates (not locked; may be reworked, swapped, or cut):
+
+| Provisional candidate | Tabletop source | Base class | Proposed role | Proposed gear slot |
+|---|---|---|---|---|
+| **Ironhead Squat Prospector** | Necromunda (Prospector) | Operative → Vanguard / Bounty Hunter | Armored frontline cover-breaker & armor-stripper | Exo-Suit Mining Rig: Grav-Harvester, Thermal Cutter, Servo-Driller |
+| **Transubstantial Initiate** | Into the Storm (Astropath) | Blade Dancer → Assassin / Overseer | Blind warp-precognitive Force Sword duelist | Soul-Bound Psy-Focus: Predictive Cadence, Neural Static, Astral Anchor |
+| **Ex-Militarum Vox-Op / Master of Ordnance** | Only War (Vox / Ordnance) | Officer → Master Tactician / Grand Strategist | Comms relay & off-map artillery spotter | Heavy Vox-Caster Frequencies: Ordnance Uplink, Auspex Sweep, Med-Evac Beacon |
+| **Imperial Navy Breacher** | Kill Team / RT (Armsman) | Zealot → Vanguard | Defensive shield-wall anchor & shock-maul controller | Void-Breach Pack: C.A.T./Gheistskull Unit, Melta-Cutter Rig, Grav-Anchor |
+
+Code-side roster metadata lives in
+`src/RTFrontier/Campaign/RTFrontierCompanions.cs`; keep statuses (`Locked` vs
+`Provisional`) truthful.
 
 Signature mechanics to preserve:
-- **Fireblade:** Fury/Patience balance gauge; Killing Blow → mobile ranged dash,
-  Patient Hunter → Overwatch cone, For the Greater Good!, Mark; persistent Drone
-  companion with sidegrade protocols; Imperial-gear accuracy/jam penalties
-  unless Adaptability.
-- **Kommando:** mirrored Kunnin' (stealth, cover, flanked armor pen) / Brutal
-  (melee damage, crit, movement) gauge; Get Stuck In! vents gauge; Rokkit Jump
-  (Run and Gun) with Red Button Override; Kunnin' Ambush (Entrench); Imperial/
-  Aeldari gear penalties without Improvised Tinkering. His betrayal by a former
-  Freebooter Warboss supplies the recurring sub-sector antagonist.
-- **Squat:** heavy armor / industrial tools without Strength reqs or Dodge
-  penalties (-1 base MP), immune toxic gas/blinding dust/knockback; two-handed
-  industrial tools fire in melee without point-blank penalty; Seismic Scan,
-  Strip-Mining Blast (permanent Armor/Deflection shatter + cover destruction),
-  Claim-Marker Beacon.
-- **Transubstantial Initiate:** Warp-Sight immunity to smoke/darkness/fog/blind;
-  Divination + Telepathy alongside Force Swords; Choir Precognition scales
-  Blade Dancer abilities with PER/WP; Warp Echoes (Resonance → Psychic Shriek),
-  Astral Step (no opportunity attacks), Soul-Scourge Flurry.
-- **Vox-Op:** officer orders bypass range and line of sight from full cover;
-  Fire for Effect! (delayed/immediate off-map mortar, smoke, illumination),
-  Danger Close Coordinates (ignore cover), Jamming Static; vox channels switch
-  between encounters.
-- **Navy Breacher:** immune forced movement/prone/explosion knockback;
-  Boarding Shields, one-handed bludgeoning, shotguns; Void-Boarding Drill swaps
-  Zealot Lore scaling for Athletics/Demolition and rewards defensive turns;
-  Phalanx Discipline (Bulkhead stacks → Concussive Shield-Bash), Breach & Clear,
-  Hold the Bulkhead.
+- **Fireblade (locked):** Fury/Patience balance gauge; Killing Blow → mobile
+  ranged dash, Patient Hunter → Overwatch cone, For the Greater Good!, Mark;
+  persistent Drone companion with sidegrade protocols; Imperial-gear
+  accuracy/jam penalties unless Adaptability.
+- **Kommando (locked):** mirrored Kunnin' (stealth, cover, flanked armor pen) /
+  Brutal (melee damage, crit, movement) gauge; Get Stuck In! vents gauge;
+  Rokkit Jump (Run and Gun) with Red Button Override; Kunnin' Ambush
+  (Entrench); Imperial/Aeldari gear penalties without Improvised Tinkering.
+  His betrayal by a former Freebooter Warboss supplies the recurring
+  sub-sector antagonist.
+- **Squat (provisional):** heavy armor / industrial tools without Strength
+  reqs or Dodge penalties (-1 base MP), immune toxic gas/blinding dust/knockback;
+  two-handed industrial tools fire in melee without point-blank penalty;
+  Seismic Scan, Strip-Mining Blast (permanent Armor/Deflection shatter + cover
+  destruction), Claim-Marker Beacon.
+- **Transubstantial Initiate (provisional):** Warp-Sight immunity to
+  smoke/darkness/fog/blind; Divination + Telepathy alongside Force Swords;
+  Choir Precognition scales Blade Dancer abilities with PER/WP; Warp Echoes
+  (Resonance → Psychic Shriek), Astral Step (no opportunity attacks),
+  Soul-Scourge Flurry.
+- **Vox-Op (provisional):** officer orders bypass range and line of sight from
+  full cover; Fire for Effect! (delayed/immediate off-map mortar, smoke,
+  illumination), Danger Close Coordinates (ignore cover), Jamming Static; vox
+  channels switch between encounters.
+- **Navy Breacher (provisional):** immune forced movement/prone/explosion
+  knockback; Boarding Shields, one-handed bludgeoning, shotguns; Void-Boarding
+  Drill swaps Zealot Lore scaling for Athletics/Demolition and rewards
+  defensive turns; Phalanx Discipline (Bulkhead stacks → Concussive
+  Shield-Bash), Breach & Clear, Hold the Bulkhead.
 
-**Party synergy:** Breacher + Squat anchor the front line and shatter cover;
-Vox-Op drops off-map barrages and relays commands from cover; Fireblade +
-Drones control mid-range lanes; Kommando + Initiate collapse enemy flanks.
+**Party synergy core:** the locked Fireblade + Drones control mid-range lanes
+while the locked Kommando collapses enemy flanks. Provisional candidates should
+fill the remaining needs (anchor, cover-breaker, support/artillery, duelist)
+without assuming any fixed four are final.
 
 **Xenos weapon sourcing (spec §4.C):** T'au pulse weapons reference
 `DPWeaponAssetPack` externally or use original CC-BY models via the template.
 Ork Shootas/Choppas and Squat mining gear have no pack: build custom
 `BlueprintItemWeapon` entries reusing vanilla heavy stubbers, shotguns,
 melta-cutters, power picks, and chain/power axes, with Equipment Transmog
-visual swaps.
+visual swaps. Squat gear is only needed if that provisional companion is
+retained.
 
 ## Guardrails for future sessions
 
 1. Keep `CampaignAssetId` (`d3c6c84de10942789eda3bf010a737c5`),
    `CampaignTypeId` (`c2a033e22d0c431fa1c6ee6ded847c56`), the `.jbp`, and the
-   localization keys in sync. The `.jbp` is a minimal skeleton — validate its
-   serialized field shapes in Unity against the installed game build before
-   relying on it.
+   localization keys in sync. Keep background IDs/keys in
+   `RTFrontierBackgrounds.cs` aligned with `enGB.json`, and keep companion
+   `Locked`/`Provisional` status in `RTFrontierCompanions.cs` aligned with the
+   design doc. The `.jbp` is a minimal skeleton — validate its serialized field
+   shapes in Unity against the installed game build before relying on it.
 2. Keep Unity `.meta` GUIDs unique and stable; `RTFrontier.asset`'s `m_Script`
    GUID must match `Assets/Editor/Modification.cs.meta`.
 3. Target `net48` and C# 9 in `src/RTFrontier`; do not add game-specific

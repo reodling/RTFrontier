@@ -6,7 +6,127 @@
     },
     {
       "Key": "RTF_Campaign_Description",
-      "Value": "An Act-length standalone side campaign on the Koronus frontier."
+      "Value": "An Act-length standalone side campaign. Play as an agent of a Rogue Trader dynasty on a frontier world."
+    },
+    {
+      "Key": "RTF_Campaign_PlayerRole",
+      "Value": "Agent of a Rogue Trader dynasty"
+    },
+    {
+      "Key": "RTF_Campaign_Setting",
+      "Value": "Frontier world"
+    },
+    {
+      "Key": "RTF_Background_VoidMaster_Name",
+      "Value": "Void-Master"
+    },
+    {
+      "Key": "RTF_Background_VoidMaster_Description",
+      "Value": "Shipboard command, void combat, boarding actions, and fleet liaison for the dynasty."
+    },
+    {
+      "Key": "RTF_Background_Seneschal_Name",
+      "Value": "Seneschal"
+    },
+    {
+      "Key": "RTF_Background_Seneschal_Description",
+      "Value": "Steward, spymaster, quartermaster, and trader managing the dynasty's holdings and secrets."
+    },
+    {
+      "Key": "RTF_Background_ArchMilitant_Name",
+      "Value": "Arch-Militant"
+    },
+    {
+      "Key": "RTF_Background_ArchMilitant_Description",
+      "Value": "Master-at-arms and bodyguard: personal combat, heavy weapons, and protection of the dynasty's agents."
+    },
+    {
+      "Key": "RTF_Background_AstropathTranscendent_Name",
+      "Value": "Astropath Transcendent"
+    },
+    {
+      "Key": "RTF_Background_AstropathTranscendent_Description",
+      "Value": "Soul-bound telepath and warp-communications link serving the dynasty's Choir."
+    },
+    {
+      "Key": "RTF_Background_Navigator_Name",
+      "Value": "Navigator"
+    },
+    {
+      "Key": "RTF_Background_Navigator_Description",
+      "Value": "Warp navigator of the dynasty's house, wielding the Third Eye and Navigator powers."
+    },
+    {
+      "Key": "RTF_Background_Explorator_Name",
+      "Value": "Explorator"
+    },
+    {
+      "Key": "RTF_Background_Explorator_Description",
+      "Value": "Mechanicus tech-priest attached to the dynasty: Tech-Use, augmetics, salvage, and xenotech."
+    },
+    {
+      "Key": "RTF_Background_Missionary_Name",
+      "Value": "Missionary"
+    },
+    {
+      "Key": "RTF_Background_Missionary_Description",
+      "Value": "Ecclesiarchy confessor and firebrand: oratory, faith, warp lore, and conversion on the frontier."
+    },
+    {
+      "Key": "RTF_Background_MinorScion_Name",
+      "Value": "Minor Scion"
+    },
+    {
+      "Key": "RTF_Background_MinorScion_Description",
+      "Value": "A minor cousin or by-blow of the Rogue Trader dynasty: not the heir and not the warrant holder, but carrying the family name, a modest stipend, social access, and family entanglements."
+    },
+    {
+      "Key": "RTF_Companion_Fireblade_Name",
+      "Value": "T'au Fireblade"
+    },
+    {
+      "Key": "RTF_Companion_Fireblade_Description",
+      "Value": "Locked companion. Mobile mid-range skirmisher with Drone Controller protocols."
+    },
+    {
+      "Key": "RTF_Companion_Kommando_Name",
+      "Value": "Ork Kommando"
+    },
+    {
+      "Key": "RTF_Companion_Kommando_Description",
+      "Value": "Locked companion. Close-quarters ambush flanker with Kunnin'/Brutal balance and Rokkit Pack."
+    },
+    {
+      "Key": "RTF_Companion_SquatProspector_Name",
+      "Value": "Ironhead Squat Prospector"
+    },
+    {
+      "Key": "RTF_Companion_SquatProspector_Description",
+      "Value": "Provisional companion candidate. Heavy armored frontline cover-breaker and armor-stripper."
+    },
+    {
+      "Key": "RTF_Companion_TransubstantialInitiate_Name",
+      "Value": "Transubstantial Initiate"
+    },
+    {
+      "Key": "RTF_Companion_TransubstantialInitiate_Description",
+      "Value": "Provisional companion candidate. Blind warp-precognitive Force Sword duelist."
+    },
+    {
+      "Key": "RTF_Companion_VoxOperator_Name",
+      "Value": "Ex-Militarum Vox-Operator"
+    },
+    {
+      "Key": "RTF_Companion_VoxOperator_Description",
+      "Value": "Provisional companion candidate. Backline comms relay and off-map artillery spotter."
+    },
+    {
+      "Key": "RTF_Companion_NavyBreacher_Name",
+      "Value": "Imperial Navy Breacher"
+    },
+    {
+      "Key": "RTF_Companion_NavyBreacher_Description",
+      "Value": "Provisional companion candidate. Defensive shield-wall anchor and shock-maul controller."
     }
   ]
 }
