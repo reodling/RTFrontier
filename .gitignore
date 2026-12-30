@@ -136,3 +136,8 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# RTFrontier: locally gathered third-party dependencies (see dependencies/README.md)
+# Only dependencies/README.md, fetch-dependencies.sh and checksums.sha256 are tracked.
+/dependencies/src/
+/dependencies/releases/
