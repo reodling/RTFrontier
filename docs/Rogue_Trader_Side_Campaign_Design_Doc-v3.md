@@ -240,6 +240,16 @@ enemy flanks through ambush and close-quarters pressure. Provisional slots
 should be chosen to complement that spine — front-line anchor, cover-breaker,
 support/artillery, or duelist — without assuming any particular four are final.
 
+### Mechanics Implementation (code)
+
+The concrete numeric mechanics described above (gauge bands, ability
+overrides, cooldowns, caps, and the Drone Controller MVP cut of three
+protocols: Gun, Shield, and Marker) are implemented in code at
+`src/RTFrontier/Mechanics/Talents.cs`. The background talent package uses the
+shared power budget defined there (2-3 skill proficiencies, 1 thematic
+talent/feature, 1 gear/contact hook; Minor Scion gets social/economic access
+offset by obligations).
+
 ---
 
 ## 4. Existing Mods, Asset Packs & Dependency Pipeline

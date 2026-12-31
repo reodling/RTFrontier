@@ -63,6 +63,7 @@ def required_files():
         "src/RTFrontier/Campaign/RTFrontierCampaignBootstrap.cs",
         "src/RTFrontier/Campaign/RTFrontierBackgrounds.cs",
         "src/RTFrontier/Campaign/RTFrontierCompanions.cs",
+        "src/RTFrontier/Mechanics/Talents.cs",
         "stubs/RTFrontier.GameStubs/RTFrontier.GameStubs.csproj",
         "stubs/RTFrontier.GameStubs/GameStubs.cs",
         "Assets/Editor/Modification.cs.meta",
